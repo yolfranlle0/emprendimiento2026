@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lean Canvas · ObraSegura</title>
+<meta name="claude:search" content="Lean Canvas interactivo de una plataforma colombiana que conecta hogares con oficios de construcción y mantenimiento verificados. Incluye los 9 cuadrantes con explicación, diagrama de flujo, simulador financiero y cobertura por zona. Diseño tipo plano de obra, sobrio y editorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --paper:#f3f6f8;
+  --sheet:#ffffff;
+  --ink:#0f2238;
+  --ink-2:#4a5d74;
+  --rule:#c9d4df;
+  --steel:#2f5f8f;
+  --amber:#e8a317;
+  --amber-soft:#fdf1d2;
+  --ok:#1d7a4a;
+  --bad:#b03a2e;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:400 16px/1.6 "Instrument Sans",system-ui,-apple-system,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+main{max-width:1200px;margin:0 auto;padding:40px 20px 72px}
+
+/* Encabezado */
+header{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--ink)}
+h1{font:700 clamp(36px,5.5vw,64px)/1 "Fraunces",Georgia,serif;letter-spacing:-.01em;margin:0}
+header p{margin:14px 0 0;color:var(--ink-2);max-width:60ch;font-size:17px}
+.note{font-size:13px;color:var(--ink-2);border-left:3px solid var(--amber);padding:4px 0 4px 12px;max-width:260px}
+
+/* Pestañas */
+.tabs{display:flex;gap:4px;margin:28px 0 24px;flex-wrap:wrap}
+.tabs button{
+  font:500 15px "Instrument Sans",sans-serif;color:var(--ink-2);background:transparent;
+  border:1px solid var(--rule);padding:9px 16px;cursor:pointer;border-radius:999px;
+}
+.tabs button:hover{border-color:var(--ink);color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+section[hidden]{display:none}
+
+/* Lienzo */
+.sheet{
+  display:grid;grid-template-columns:repeat(10,minmax(0,1fr));
+  background:var(--sheet);border:1px solid var(--ink);
+  box-shadow:8px 8px 0 var(--rule);
+}
+.cell{
+  all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;
+  padding:16px 16px 18px;border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  min-height:168px;position:relative;
+}
+.cell:focus-visible{outline:3px solid var(--steel);outline-offset:-3px}
+.cell .n{font-size:12px;color:var(--ink-2);font-weight:600}
+.cell h3{font:700 22px/1.15 "Fraunces",Georgia,serif;margin:0}
+.cell .s{font-size:13.5px;color:var(--ink-2)}
+.cell ul{margin:6px 0 0;padding:0;list-style:none;font-size:14px}
+.cell li{padding:4px 0 4px 14px;position:relative;border-top:1px dotted var(--rule)}
+.cell li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;background:var(--steel)}
+.cell:hover{background:#f7f9fb}
+.cell[aria-pressed="true"]{background:var(--amber-soft)}
+.cell[aria-pressed="true"]::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--amber)}
+.cell[aria-pressed="true"] li::before{background:var(--ink)}
+/* Áreas: 1 Problema, 2 Solución, 3 Métricas, 4 Propuesta, 5 Ventaja, 6 Canales, 7 Segmentos, 8 Costos, 9 Ingresos */
+#prob{grid-area:1/1/3/3}#sol{grid-area:1/3/2/5}#met{grid-area:2/3/3/5}
+#uvp{grid-area:1/5/3/7}#ven{grid-area:1/7/2/9}#can{grid-area:2/7/3/9}#seg{grid-area:1/9/3/11}
+#cos{grid-area:3/1/4/6}#ing{grid-area:3/6/4/11}
+
+#detail{
+  margin-top:28px;background:var(--sheet);border:1px solid var(--ink);padding:28px 32px;
+  display:grid;grid-template-columns:220px 1fr;gap:28px;
+}
+#detail .head .n{font-size:13px;color:var(--ink-2);font-weight:600}
+#detail .head h2{font:700 34px/1.1 "Fraunces",Georgia,serif;margin:6px 0 0}
+#detail .head .s{color:var(--ink-2);margin-top:8px;font-size:15px}
+#detail .body{max-width:72ch}
+#detail h4{font:600 15px "Instrument Sans",sans-serif;margin:18px 0 6px;color:var(--steel)}
+#detail h4:first-child{margin-top:0}
+#detail p{margin:6px 0}
+#detail ul{padding-left:20px;margin:4px 0}
+#detail li{margin:4px 0}
+.hint{color:var(--ink-2);font-size:15px;margin:0 0 16px;max-width:70ch}
+
+/* Paneles y controles */
+.split{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:24px;align-items:start}
+.panel{background:var(--sheet);border:1px solid var(--rule);padding:20px}
+.panel h3{font:700 20px "Fraunces",Georgia,serif;margin:0 0 6px}
+label{display:block;font-size:14px;margin-top:16px;color:var(--ink-2)}
+label b{color:var(--ink);float:right;font-weight:600}
+input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--steel)}
+select{font:inherit;padding:10px 12px;width:100%;background:var(--sheet);color:var(--ink);border:1px solid var(--rule);margin-top:6px}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border:1px solid var(--ink);margin-bottom:20px;background:var(--sheet)}
+.kpi{padding:16px;border-right:1px solid var(--rule)}
+.kpi:last-child{border-right:0}
+.kpi span{font-size:13px;color:var(--ink-2);display:block;line-height:1.35}
+.kpi strong{font:700 30px/1.2 "Fraunces",Georgia,serif;display:block;margin-top:6px}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--sheet)}
+th,td{border-bottom:1px solid var(--rule);padding:10px 12px;text-align:left}
+th{font-weight:600;color:var(--ink-2);font-size:13px}
+tr.total td,tr.total th{border-top:2px solid var(--ink);color:var(--ink);font-weight:700;font-size:16px}
+td.num{text-align:right;white-space:nowrap}
+
+svg text{fill:var(--ink-2);font:12px "Instrument Sans",sans-serif}
+
+.flow{background:var(--sheet);border:1px solid var(--rule);padding:20px;overflow-x:auto}
+.mermaid{min-width:640px}
+h2.sec{font:700 30px "Fraunces",Georgia,serif;margin:0 0 6px}
+h3.sub{font:700 22px "Fraunces",Georgia,serif;margin:32px 0 12px}
+
+.badge{display:inline-block;border:1px solid var(--ink);padding:2px 10px;font-size:13px;margin:0 6px 6px 0;border-radius:999px}
+.result{border-top:3px solid var(--amber);background:var(--sheet);padding:20px;border-left:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.result h3{font:700 24px "Fraunces",Georgia,serif;margin:0 0 6px}
+.result p{margin:6px 0;color:var(--ink-2)}
+.btn{font:600 15px "Instrument Sans",sans-serif;background:var(--ink);color:var(--paper);border:0;padding:11px 18px;cursor:pointer;margin-top:12px;border-radius:999px}
+.btn:hover{background:var(--steel)}
+.msg{margin:10px 0 0;color:var(--ok);font-weight:600;font-size:15px}
+
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2)}
+
+@media(max-width:900px){
+  .sheet{display:block;box-shadow:none}
+  .cell{min-height:0;border-right:0}
+  #detail{grid-template-columns:1fr;padding:22px}
+  .split{grid-template-columns:1fr}
+  header{grid-template-columns:1fr}
+  .note{max-width:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .cell{transition:background-color .15s}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>ObraSegura</h1>
+    <p>Lean Canvas de una plataforma que conecta hogares con maestros, plomeros, electricistas y otros oficios de la construcción, todos verificados antes de activarse.</p>
+  </div>
+  <p class="note">Nombre provisional. Las cifras del simulador y de las zonas son ilustrativas: calíbralas con tu encuesta y tu piloto.</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Secciones">
+  <button role="tab" aria-selected="true" data-t="lienzo">Lienzo</button>
+  <button role="tab" aria-selected="false" data-t="flujo">Flujo del servicio</button>
+  <button role="tab" aria-selected="false" data-t="sim">Simulador financiero</button>
+  <button role="tab" aria-selected="false" data-t="zonas">Cobertura por zona</button>
+  <button role="tab" aria-selected="false" data-t="mercado">Mercado</button>
+  <button role="tab" aria-selected="false" data-t="comp">Competencia</button>
+  <button role="tab" aria-selected="false" data-t="via">Viabilidad</button>
+  <button role="tab" aria-selected="false" data-t="enc">Encuesta</button>
+  <button role="tab" aria-selected="false" data-t="fue">Fuentes</button>
+</nav>
+
+<section id="lienzo">
+  <div class="sheet" id="cv"></div>
+  <div id="detail" aria-live="polite"></div>
+</section>
+
+<section id="flujo" hidden>
+  <h2 class="sec">Cómo funciona el servicio</h2>
+  <p class="hint">Dos lados que se encuentran. El trabajador entra por un filtro de verificación; el cliente entra por su zona.</p>
+  <div class="flow"><pre class="mermaid">
+flowchart LR
+A["Trabajador se registra"] --> B{"Identidad, antecedentes y 1 referencia"}
+B -->|Aprobado| C["Perfil con portafolio"]
+D["Cliente elige zona y oficio"] --> E{"¿Hay profesionales verificados?"}
+E -->|Sí| F["Pide cotizaciones"]
+E -->|No| L["Lista de espera"]
+C --> F
+F --> G["Compara y elige"]
+G --> H["Pago en custodia"]
+H --> I["Trabajo realizado"]
+I --> J{"¿Cliente conforme?"}
+J -->|Sí| K["Pago liberado y calificación"]
+J -->|No| M["Reclamo y mediación"]
+  </pre></div>
+
+  <h3 class="sub">Niveles de verificación</h3>
+  <div class="scroll"><table>
+    <tr><th>Nivel</th><th>Requisitos</th><th>Insignia</th><th>Obligatorio</th></tr>
+    <tr><td>Básico</td><td>Cédula, selfie validada, contacto, oficio, experiencia, zonas y autorización de datos</td><td>Identidad verificada</td><td>Sí</td></tr>
+    <tr><td>Confianza</td><td>Antecedentes judiciales, al menos una referencia verificable y fotos de trabajos</td><td>Antecedentes y referencias</td><td>Sí</td></tr>
+    <tr><td>Profesional</td><td>Certificación de competencias, seguridad social y ARL, prueba práctica</td><td>Certificado</td><td>No, se gana</td></tr>
+    <tr><td>Reputación</td><td>Calificaciones y trabajos completados en la plataforma</td><td>Trabajo comprobado</td><td>No, se gana</td></tr>
+  </table></div>
+</section>
+
+<section id="sim" hidden>
+  <h2 class="sec">Simulador financiero</h2>
+  <p class="hint">Mueve los controles y observa el margen, la utilidad y el punto de equilibrio. Montos en pesos colombianos (COP).</p>
+  <div class="split">
+    <div class="panel"><h3>Supuestos</h3><div id="ctl"></div></div>
+    <div>
+      <div class="kpis" id="kp"></div>
+      <div class="panel">
+        <h3>Utilidad mensual según volumen</h3>
+        <svg id="ch" viewBox="0 0 620 230" width="100%" role="img" aria-label="Utilidad mensual según el número de trabajos"></svg>
+        <p class="hint" id="chn" style="margin:8px 0 0;font-size:13.5px"></p>
+      </div>
+      <div class="panel scroll" style="margin-top:16px;padding:0"><table id="tb"></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="zonas" hidden>
+  <h2 class="sec">Cobertura por zona</h2>
+  <p class="hint">Así vería el cliente la disponibilidad antes de pedir nada. Zonas y cantidades son de ejemplo.</p>
+  <div class="split">
+    <div class="panel">
+      <h3>Busca tu caso</h3>
+      <label for="zs">Tu zona</label><select id="zs"></select>
+      <label for="os">Oficio</label><select id="os"></select>
+    </div>
+    <div class="result" id="zr"></div>
+  </div>
+</section>
+
+<section id="mercado" hidden>
+  <h2 class="sec">Necesidades y público objetivo</h2>
+  <div class="split">
+    <div class="panel">
+      <h3>Clientes</h3>
+      <table>
+        <tr><th>Necesidad</th><th>Qué significa</th></tr>
+        <tr><td>Confianza</td><td>Saber quién entra a su casa, con antecedentes y trabajos reales</td></tr>
+        <tr><td>Precio claro</td><td>Evitar sobrecostos y cotizaciones que cambian a mitad de obra</td></tr>
+        <tr><td>Cumplimiento</td><td>Que llegue a tiempo y termine lo pactado</td></tr>
+        <tr><td>Rapidez</td><td>Resolver urgencias en horas, no en días</td></tr>
+        <tr><td>Recurso</td><td>Tener a quién reclamar si el trabajo sale mal</td></tr>
+        <tr><td>Comparación</td><td>Dos o tres cotizaciones sin llamar a diez personas</td></tr>
+        <tr><td>Seguimiento</td><td>Saber qué avance tiene la obra y qué se ha pagado</td></tr>
+        <tr><td>Pago seguro</td><td>No entregar todo el dinero por adelantado a un desconocido</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="panel">
+        <h3>Trabajadores independientes</h3>
+        <ul>
+          <li>Clientes constantes, sin depender del voz a voz ni de la temporada.</li>
+          <li>Reputación portable: perfil con fotos de obras y calificaciones.</li>
+          <li>Cobro garantizado, sin clientes que no pagan o pagan a medias.</li>
+          <li>Herramientas simples para cotizar y agendar desde el celular.</li>
+          <li>Reconocimiento de la experiencia de años de oficio sin certificado.</li>
+          <li>Acceso a seguridad social y capacitación.</li>
+          <li>Costo de entrada bajo: no pagar por cotizaciones que no se convierten en trabajo.</li>
+        </ul>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h3>Público objetivo</h3>
+        <p><b>Demanda:</b> hogares urbanos de todos los estratos con smartphone y WhatsApp (principal); administradores de conjuntos e inmobiliarias (expansión); pequeños negocios.</p>
+        <p><b>Oferta:</b> oficiales independientes con 3 o más años de experiencia en plomería, electricidad, pintura y mantenimiento; cuadrillas con maestro de obra (segunda fase).</p>
+        <p><b>Enfoque inicial:</b> una ciudad, tres o cuatro oficios de alta frecuencia y hogares urbanos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comp" hidden>
+  <h2 class="sec">Competencia y factores diferenciadores</h2>
+  <p class="hint">Los datos de competidores cambian con frecuencia. Verifícalos en su sitio antes de presentar.</p>
+  <div class="scroll"><table>
+    <tr><th>Tipo</th><th>Ejemplos</th><th>Fortaleza</th><th>Brecha que aprovechas</th></tr>
+    <tr><td>Informal</td><td>WhatsApp, grupos de Facebook, recomendaciones</td><td>Gratis, inmediato, confianza personal</td><td>Sin verificación, garantía ni recurso</td></tr>
+    <tr><td>Retail con servicios</td><td>Homecenter</td><td>Marca, respaldo y base grande de clientes; ofrece maestro de obra por horas e instalaciones</td><td>Catálogo cerrado, atado a la compra, poca cobertura de oficios</td></tr>
+    <tr><td>Directorios de cotizaciones</td><td>Habitissimo</td><td>Modelo probado en varios países</td><td>El profesional paga para ver contactos antes de ganar el trabajo</td></tr>
+    <tr><td>Apps de servicios del hogar</td><td>Timbrit, GoFixii, Hogarex, Cronoshare</td><td>Confirman que el mercado existe</td><td>Enfoque en reparaciones pequeñas y cobertura limitada</td></tr>
+    <tr><td>Marketplaces generales</td><td>Mercado Libre, Páginas Amarillas</td><td>Alcance</td><td>Sin verificación ni seguimiento del trabajo</td></tr>
+  </table></div>
+  <h3 class="sub">Factores diferenciadores</h3>
+  <div class="panel"><ol>
+    <li><b>Verificación por capas:</b> identidad, antecedentes, referencias y certificación, con insignias visibles.</li>
+    <li><b>Portafolio con evidencia real</b>, ligado a trabajos hechos en la plataforma.</li>
+    <li><b>Pago en custodia por hitos</b>, con una pasarela regulada.</li>
+    <li><b>Cotización estructurada</b>, para que las propuestas sean comparables.</li>
+    <li><b>Sin cobro al trabajador</b> antes de ganar un trabajo.</li>
+    <li><b>Búsqueda por zona con disponibilidad</b>, para no prometer servicio donde no hay cobertura.</li>
+    <li><b>Diseño para el trabajador real</b>: interfaz simple, con WhatsApp y audios.</li>
+    <li><b>Reputación portable y formación</b> con alianzas de certificación.</li>
+  </ol></div>
+</section>
+
+<section id="via" hidden>
+  <h2 class="sec">Viabilidad en Colombia</h2>
+  <div class="split">
+    <div class="panel">
+      <h3>A favor</h3>
+      <ul>
+        <li>Demanda constante de mantenimiento y remodelación. En junio de 2026 la construcción aportó 146 mil ocupados según el DANE.</li>
+        <li>Alta penetración de smartphones, WhatsApp y pagos digitales.</li>
+        <li>Masa grande de trabajadores sin canal formal para conseguir clientes.</li>
+        <li>Competidores nuevos, que confirman que el mercado existe.</li>
+      </ul>
+      <h3 style="margin-top:20px">En contra o por resolver</h3>
+      <ul>
+        <li>Fuga de transacciones: cliente y trabajador pueden acordar por fuera.</li>
+        <li>Problema del huevo y la gallina: se necesitan oferta y demanda en la misma zona.</li>
+        <li>Trabajadores que desconfían de apps que les cobran.</li>
+        <li>Calidad inconsistente: una mala experiencia daña la marca rápido.</li>
+        <li>Competencia de grandes jugadores con marca y capital.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="panel">
+        <h3>Riesgos legales</h3>
+        <p>Revisar con un abogado antes de lanzar:</p>
+        <ul>
+          <li>Tratamiento de datos personales (Ley 1581 de 2012).</li>
+          <li>Consulta de antecedentes y almacenamiento de documentos.</li>
+          <li>Protección al consumidor (Estatuto del Consumidor).</li>
+          <li>Relación con los trabajadores, que podría interpretarse como laboral.</li>
+          <li>Manejo de dinero en custodia y obligaciones tributarias.</li>
+        </ul>
+      </div>
+      <div class="result" style="margin-top:16px">
+        <h3>Veredicto preliminar</h3>
+        <p>Viable como negocio local y focalizado, no como app nacional desde el primer día.</p>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h3>Ruta de validación</h3>
+        <ol>
+          <li>Entrevistar a 15 a 20 clientes y 15 a 20 trabajadores.</li>
+          <li>Aplicar la encuesta cuantitativa para dimensionar.</li>
+          <li>Lanzar un MVP con formulario y WhatsApp, atendiendo 20 a 30 trabajos reales.</li>
+          <li>Construir la app solo después de confirmar la demanda.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="enc" hidden>
+  <h2 class="sec">Encuesta de investigación de mercados</h2>
+  <p class="hint">Preguntas para aplicar a clientes, trabajadores y administradores.</p>
+  <div class="split">
+    <div class="panel">
+      <h3>A. Clientes</h3>
+      <ol>
+        <li>¿Qué servicios de construcción o mantenimiento contrataste en los últimos 12 meses?</li>
+        <li>¿Cuántas veces contrataste en ese periodo?</li>
+        <li>¿Cuánto gastaste aproximadamente en el último trabajo?</li>
+        <li>¿Cómo encontraste a esa persona? (recomendación, WhatsApp, Facebook, ferretería, app, otro)</li>
+        <li>¿Cuánto tardaste en encontrarla?</li>
+        <li>¿Pediste más de una cotización? ¿Por qué sí o no?</li>
+        <li>¿Has tenido problemas con un trabajador? (incumplimiento, mala calidad, sobrecosto, abandono de obra, otro)</li>
+        <li>¿Qué fue lo más difícil o frustrante al contratar?</li>
+        <li>En una escala de 1 a 5, ¿qué tanta confianza sientes al contratar a alguien que no conoces?</li>
+        <li>Ordena por importancia: precio, rapidez, calificaciones, verificación, garantía, pago protegido, cercanía.</li>
+        <li>¿Usarías una app para contratar estos servicios? ¿Qué te haría dudar?</li>
+        <li>¿Pagarías por garantía y pago protegido? ¿Qué monto te parecería razonable?</li>
+        <li>¿Cómo prefieres pagar? (efectivo, transferencia, tarjeta, billetera digital)</li>
+        <li>¿Qué debe mostrar un perfil para que confíes?</li>
+        <li>¿Cuál es el principal motivo para NO contratar por una app?</li>
+      </ol>
+    </div>
+    <div>
+      <div class="panel">
+        <h3>B. Trabajadores independientes</h3>
+        <ol>
+          <li>¿Cuántos días a la semana tienes trabajo? ¿Cuántos te quedan libres?</li>
+          <li>¿Cuánto ganas en un mes bueno y en uno malo?</li>
+          <li>¿Cómo consigues tus clientes hoy?</li>
+          <li>¿Cuál es tu mayor dificultad para conseguir trabajo?</li>
+          <li>¿Te han pagado menos o no te han pagado? ¿Con qué frecuencia?</li>
+          <li>¿Estás afiliado a salud, pensión y ARL?</li>
+          <li>¿Te registrarías en una app que te conecte con clientes cercanos?</li>
+          <li>¿Qué te daría más confianza? (sin costo inicial, pago garantizado, soporte, capacitación)</li>
+          <li>¿Aceptarías pagar una comisión por trabajo conseguido? ¿Cuánto te parecería justo?</li>
+          <li>¿Preferirías una suscripción mensual? ¿De cuánto?</li>
+          <li>¿Aceptarías verificación de antecedentes y publicar fotos de tus trabajos?</li>
+          <li>¿Te interesaría una capacitación o certificación?</li>
+          <li>¿Qué te preocuparía de usar una plataforma así?</li>
+        </ol>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h3>C. Administradores e inmobiliarias</h3>
+        <ol>
+          <li>¿Cuántos mantenimientos o reparaciones gestionan al mes?</li>
+          <li>¿Cómo contratan hoy a los proveedores?</li>
+          <li>¿Qué problemas tienen con ellos? (tiempos, calidad, facturación, cumplimiento)</li>
+          <li>¿Qué requisitos exigen? (seguridad social, ARL, facturación)</li>
+          <li>¿Pagarían una tarifa mensual por proveedores verificados con trazabilidad?</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fue" hidden>
+  <h2 class="sec">Fuentes</h2>
+  <div class="panel"><ul>
+    <li>DANE, Gran Encuesta Integrada de Hogares (GEIH), boletines de empleo e informalidad 2025 y 2026.</li>
+    <li>La República, nota sobre informalidad por sectores (enero de 2026).</li>
+    <li>El Espectador, informalidad laboral de 55,3 % (diciembre de 2025 a febrero de 2026).</li>
+    <li>Portafolio, nota sobre desempleo e informalidad en febrero de 2026.</li>
+    <li>Cambio Colombia y Pulzo, notas sobre el empleo de junio de 2026 según el DANE.</li>
+    <li>Valora Analitik, artículo sobre la plataforma GoFixii.</li>
+    <li>Homecenter, páginas de servicios para maestros de obra.</li>
+    <li>Habitissimo, página de empresas (modelo de cobro al profesional).</li>
+    <li>Universidad Javeriana Cali, trabajo sobre servicios para el hogar en Cali.</li>
+    <li>Universidad EAN, trabajo sobre modelos de negocio para la construcción.</li>
+  </ul></div>
+</section>
+
+<footer>Diseño de presentación. Ningún dato de esta página proviene de operaciones reales.</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+const Q=[
+{id:"prob",n:1,t:"Problema",s:"Lo que duele hoy",b:["Desconfianza al contratar","Trabajadores invisibles","Pagos sin respaldo"],
+d:`<p>Contratar un oficio en Colombia suele depender de la suerte o de un contacto de WhatsApp.</p><h4>Los tres problemas</h4><ul><li><b>Desconfianza:</b> el cliente no puede verificar experiencia, antecedentes ni precio justo, y no tiene a quién reclamar.</li><li><b>Trabajadores invisibles:</b> viven del voz a voz, con ingresos irregulares y sin reputación demostrable.</li><li><b>Pagos sin respaldo:</b> se paga por adelantado a desconocidos y las cotizaciones cambian a mitad de obra.</li></ul><h4>Alternativas actuales</h4><p>WhatsApp, Facebook, recomendaciones, servicios de grandes superficies, directorios de cotizaciones y apps de servicios del hogar.</p><h4>Evidencia</h4><ul><li>Informalidad laboral de 55,3 % entre diciembre de 2025 y febrero de 2026 (DANE, según El Espectador).</li><li>1,09 millones de informales en construcción a noviembre de 2025 (La República).</li><li>146 mil ocupados más en construcción en junio de 2026 (DANE).</li></ul><p><i>Por validar:</i> cuántos clientes tuvieron un mal trabajo y cuántos trabajadores sufrieron impagos.</p>`},
+{id:"seg",n:2,t:"Segmentos de clientes",s:"Para quién",b:["Hogares de cualquier estrato","Administradores e inmobiliarias","Oficiales y cuadrillas verificados"],
+d:`<p>El cliente se define por comportamiento, no por estrato: necesita contratar un oficio, tiene smartphone y WhatsApp, y desconfía de contratar a un desconocido.</p><h4>Demanda</h4><ul><li>Hogares urbanos (principal), de todos los estratos.</li><li>Administradores de conjuntos e inmobiliarias (expansión, con más recurrencia).</li><li>Pequeños negocios.</li></ul><h4>Oferta</h4><ul><li>Oficiales independientes con 3 o más años de experiencia que superan el registro.</li><li>Cuadrillas dirigidas por un maestro de obra.</li></ul><h4>Early adopters</h4><p>Clientes con una mala experiencia previa o que van a remodelar; oficiales con buena reputación local y agenda irregular.</p><h4>Enfoque inicial</h4><p>Una ciudad, tres o cuatro oficios de alta frecuencia (plomería, electricidad, pintura, mantenimiento) y hogares urbanos.</p>`},
+{id:"uvp",n:3,t:"Propuesta única de valor",s:"Por qué elegirte",b:["Maestros y técnicos verificados, cerca de ti","Precio claro y pago protegido"],
+d:`<h4>Para el cliente</h4><p>Contrata oficios de construcción y mantenimiento con la tranquilidad de que cada profesional fue verificado, el precio es claro y tu dinero está protegido hasta que quedes conforme.</p><h4>Para el trabajador</h4><p>Consigue clientes cerca de ti sin pagar para recibir cotizaciones, construye una reputación que te acompaña y cobra seguro.</p><h4>Concepto de alto nivel</h4><p>Una plataforma de confianza para contratar oficios, que combina la verificación de profesionales con la comodidad de una app a domicilio.</p><h4>Cuatro promesas</h4><ul><li><b>Verificado:</b> identidad, antecedentes y una referencia.</li><li><b>Claro:</b> cotizaciones comparables.</li><li><b>Protegido:</b> pago en custodia.</li><li><b>Respaldado:</b> calificaciones y mediación.</li></ul><p><i>Ojo:</i> “verificado” es una promesa fuerte. Revisa su redacción pública con un abogado.</p>`},
+{id:"sol",n:4,t:"Solución",s:"Tres funciones, una por problema",b:["Registro verificado","Perfil, zona y reputación","Cotización y pago protegido"],
+d:`<ul><li><b>Registro verificado:</b> requisitos obligatorios, insignias visibles y filtro por nivel.</li><li><b>Perfil con portafolio y reputación:</b> el cliente elige su zona, filtra por oficio y ve cuántos profesionales verificados hay disponibles. Las calificaciones solo llegan tras trabajos completados en la plataforma.</li><li><b>Cotización estructurada y pago protegido:</b> formulario guiado, cotizaciones comparables y dinero en custodia que se libera al quedar conforme (por etapas en obras grandes).</li></ul><h4>Búsqueda por zona</h4><p>Si no hay cobertura, el cliente entra a una lista de espera, lo que indica dónde reclutar. Se pide la zona, no la dirección exacta, hasta contratar.</p><h4>Fuera del MVP</h4><p>Chat con avance de obra, planes de mantenimiento, capacitación, compra de materiales y servicios financieros.</p><h4>MVP real</h4><p>Formulario más WhatsApp, con 20 a 30 trabajos atendidos a mano por profesionales ya verificados, antes de programar la app completa.</p>`},
+{id:"can",n:5,t:"Canales",s:"Cómo llegar",b:["Ferreterías y referidos (oferta)","Google, redes y grupos vecinales (demanda)","WhatsApp y app"],
+d:`<p>Primero la oferta: sin profesionales verificados en una zona, el cliente se va con las manos vacías.</p><h4>Para trabajadores</h4><ul><li>Ferreterías y depósitos con afiche y código QR.</li><li>Referidos entre colegas con un beneficio.</li><li>Grupos de WhatsApp y Facebook de oficios.</li><li>SENA, institutos técnicos y gremios.</li><li>Jornadas presenciales de registro.</li></ul><h4>Para clientes</h4><ul><li>Google y Maps por oficio y zona.</li><li>Redes con antes y después reales.</li><li>WhatsApp como canal de pedido.</li><li>Grupos vecinales y referidos.</li><li>Administradores e inmobiliarias (B2B).</li></ul><h4>Secuencia</h4><p>1) Oferta en una zona. 2) Demanda en esa zona. 3) B2B y publicidad cuando haya conversión.</p>`},
+{id:"ing",n:6,t:"Fuentes de ingresos",s:"Quién paga y cuánto",b:["Comisión al trabajador por trabajo cerrado","Tarifa de servicio al cliente","Planes B2B y alianzas (después)"],
+d:`<ul><li><b>Comisión por trabajo cerrado</b> (trabajador): desde el MVP.</li><li><b>Tarifa de servicio</b> (cliente): por el pago protegido y el respaldo.</li><li><b>Planes B2B:</b> conjuntos, inmobiliarias y pymes.</li><li><b>Suscripción opcional</b> del trabajador: visibilidad y herramientas.</li><li><b>Alianzas</b> con ferreterías y proveedores.</li><li><b>Servicios financieros</b> con aliados regulados, a largo plazo.</li></ul><p><b>Principio:</b> no cobrar al trabajador antes de que gane un trabajo.</p><h4>Riesgos</h4><p>Fuga de transacciones, tickets bajos, sensibilidad al precio y temas tributarios del dinero en custodia. Usa una pasarela regulada y asesoría contable. Prueba los números en el simulador.</p>`},
+{id:"cos",n:7,t:"Estructura de costos",s:"Dónde se va el dinero",b:["Fijos: desarrollo, infraestructura, legal, equipo","Variables: verificación, pasarela, soporte, adquisición"],
+d:`<h4>Costos fijos</h4><p>Desarrollo y mantenimiento, infraestructura (servidores, mapas, WhatsApp Business), legal y contable, equipo mínimo, seguros o fondo de garantía.</p><h4>Costos variables</h4><p>Verificación por profesional, pasarela de pagos, soporte y disputas, garantías pagadas, y adquisición de clientes y trabajadores.</p><h4>Dónde pesará más</h4><p>En la adquisición de oferta y demanda en una zona, y en la operación humana de verificación y soporte. La tecnología es tu ventaja.</p><h4>Para empezar con poco</h4><p>Verificar a mano a los primeros 20 o 30, usar WhatsApp y un formulario, apoyarte en una pasarela regulada y concentrarte en una sola zona.</p>`},
+{id:"met",n:8,t:"Métricas clave",s:"Qué medir",b:["Estrella: trabajos completados y pagados al mes","Conversión, fuga, CAC y margen","Cobertura por zona"],
+d:`<p><b>Métrica estrella:</b> número de trabajos completados y pagados por la plataforma cada mes.</p><ul><li><b>Oferta:</b> profesionales verificados y activos, tasa de verificación completada, tiempo de respuesta.</li><li><b>Demanda:</b> solicitudes por semana, solicitudes con al menos una cotización, clientes recurrentes.</li><li><b>Transacción:</b> conversión a trabajo cerrado, ticket promedio, porcentaje de pagos dentro de la plataforma (fuga), tiempo hasta cerrar.</li><li><b>Confianza:</b> calificación, reclamos por trabajo, NPS.</li><li><b>Economía:</b> CAC de clientes y trabajadores, margen por trabajo, LTV frente a CAC, retención.</li><li><b>Zonas:</b> profesionales activos por zona y búsquedas sin resultado.</li></ul><p>Evita métricas de vanidad, como descargas. Mide siempre por zona.</p>`},
+{id:"ven",n:9,t:"Ventaja diferencial",s:"Lo difícil de copiar",b:["Red local verificada con reputación","Aliados y datos propios"],
+d:`<p><b>Red local de profesionales verificados con reputación acumulada en la plataforma, construida zona por zona con aliados de confianza.</b></p><h4>Hoy</h4><p>Ejecución, enfoque local y conocimiento tecnológico propio. Son reales, pero copiables.</p><h4>Se construye con el tiempo</h4><ul><li>Densidad de oferta verificada por zona.</li><li>Reputación portable que el trabajador no quiere perder.</li><li>Datos propios de precios y calidad.</li><li>Alianzas con ferreterías, gremios y administradores.</li><li>Efecto de red y marca de confianza.</li></ul><p>No presentes ventajas que todavía no existen.</p>`}];
+
+const cv=document.getElementById("cv"),dt=document.getElementById("detail");
+Q.forEach(q=>{
+  const b=document.createElement("button");
+  b.className="cell";b.id=q.id;b.setAttribute("aria-pressed","false");
+  b.innerHTML=`<span class="n">${q.n} de 9</span><h3>${q.t}</h3><span class="s">${q.s}</span><ul>${q.b.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+  b.onclick=()=>show(q.id,true);cv.appendChild(b);
+});
+function show(id,scroll){
+  const q=Q.find(x=>x.id===id);
+  document.querySelectorAll(".cell").forEach(c=>c.setAttribute("aria-pressed",String(c.id===id)));
+  dt.innerHTML=`<div class="head"><span class="n">Cuadrante ${q.n} de 9</span><h2>${q.t}</h2><p class="s">${q.s}</p></div><div class="body">${q.d}</div>`;
+  if(scroll)dt.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"});
+}
+show("prob",false);
+
+const tabs=[...document.querySelectorAll("#tabs button, .tabs button")];
+tabs.forEach(b=>b.onclick=()=>{
+  tabs.forEach(x=>x.setAttribute("aria-selected",String(x===b)));
+  ["lienzo","flujo","sim","zonas","mercado","comp","via","enc","fue"].forEach(s=>document.getElementById(s).hidden=s!==b.dataset.t);
+});
+
+try{mermaid.initialize({startOnLoad:true,theme:"base",securityLevel:"strict",themeVariables:{primaryColor:"#fdf1d2",primaryBorderColor:"#0f2238",lineColor:"#2f5f8f",fontFamily:"Instrument Sans"}})}catch(e){}
+
+/* Simulador */
+const P=[
+["jobs","Trabajos completados al mes",20,1500,150,10,""],
+["tk","Valor promedio del trabajo (COP)",50000,2000000,200000,10000,"$"],
+["cm","Comisión al trabajador (%)",0,25,10,1,"%"],
+["fee","Tarifa de servicio al cliente (%)",0,10,5,0.5,"%"],
+["gw","Costo de pasarela de pagos (%)",0,6,3,0.1,"%"],
+["sup","Soporte y garantías (% del valor)",0,10,3,0.5,"%"],
+["leak","Fuga: trabajos pagados por fuera (%)",0,60,15,1,"%"],
+["fix","Costos fijos mensuales (COP)",0,30000000,6000000,250000,"$"],
+["nw","Profesionales nuevos verificados al mes",0,200,20,1,""],
+["ver","Costo de verificar a cada uno (COP)",0,100000,25000,1000,"$"],
+["nc","Clientes nuevos (% de los trabajos)",10,100,60,5,"%"],
+["cac","Costo de captar un cliente (COP)",0,60000,15000,1000,"$"]];
+const f=n=>Math.round(n).toLocaleString("es-CO");
+const m=n=>(n<0?"−$":"$")+f(Math.abs(n));
+const ctl=document.getElementById("ctl");
+P.forEach(p=>{
+  const l=document.createElement("label");
+  l.innerHTML=`${p[1]}<b id="v_${p[0]}"></b><input type="range" id="${p[0]}" min="${p[2]}" max="${p[3]}" value="${p[4]}" step="${p[5]}">`;
+  ctl.appendChild(l);
+});
+const g=k=>+document.getElementById(k).value;
+function calc(j){
+  const x={};P.forEach(p=>x[p[0]]=g(p[0]));
+  const J=j*(1-x.leak/100);
+  const rev=x.tk*(x.cm+x.fee)/100;
+  const gw=x.tk*(1+x.fee/100)*x.gw/100;
+  const sp=x.tk*x.sup/100;
+  const con=rev-gw-sp;
+  const cac=J*x.nc/100*x.cac;
+  const vr=x.nw*x.ver;
+  const fx=x.fix;
+  return{x,J,rev,gw,sp,con,cac,vr,fx,profit:J*con-cac-vr-fx};
+}
+function run(){
+  P.forEach(p=>{const v=g(p[0]);document.getElementById("v_"+p[0]).textContent=p[6]==="$"?"$"+f(v):p[6]==="%"?v+" %":f(v)});
+  const c=calc(g("jobs")),x=c.x;
+  const perJob=c.con-(x.nc/100*x.cac);
+  const be=(c.vr+c.fx)/((1-x.leak/100)*perJob);
+  const ok=perJob>0&&isFinite(be);
+  document.getElementById("kp").innerHTML=`
+    <div class="kpi"><span>Ingreso bruto por trabajo</span><strong>${m(c.rev)}</strong></div>
+    <div class="kpi"><span>Margen por trabajo tras pasarela y soporte</span><strong class="${c.con>0?"pos":"neg"}">${m(c.con)}</strong></div>
+    <div class="kpi"><span>Utilidad mensual</span><strong class="${c.profit>=0?"pos":"neg"}">${m(c.profit)}</strong></div>
+    <div class="kpi"><span>Punto de equilibrio</span><strong>${ok?f(be)+" trab./mes":"No se alcanza"}</strong></div>`;
+  const row=(a,v)=>`<tr><td>${a}</td><td class="num">${v}</td></tr>`;
+  document.getElementById("tb").innerHTML=`<tr><th>Concepto mensual</th><th class="num">COP</th></tr>`+
+    row("Trabajos pagados en la plataforma",f(c.J))+
+    row("Ingresos (comisión + tarifa)",m(c.J*c.rev))+
+    row("Pasarela de pagos",m(-c.J*c.gw))+
+    row("Soporte y garantías",m(-c.J*c.sp))+
+    row("Captar clientes nuevos",m(-c.cac))+
+    row("Verificar profesionales nuevos",m(-c.vr))+
+    row("Costos fijos",m(-c.fx))+
+    `<tr class="total"><th>Utilidad</th><td class="num">${m(c.profit)}</td></tr>`;
+  const top=Math.max(g("jobs")*1.5,ok?be*1.6:0,300),N=30,pts=[];let lo=0,hi=0;
+  for(let i=0;i<=N;i++){const j=top*i/N,p=calc(j).profit;pts.push([j,p]);lo=Math.min(lo,p);hi=Math.max(hi,p)}
+  if(hi===lo)hi=lo+1;
+  const X=j=>50+j/top*550,Y=p=>200-(p-lo)/(hi-lo)*180;
+  const cur=calc(g("jobs")).profit;
+  document.getElementById("ch").innerHTML=`
+    <line x1="50" x2="600" y1="${Y(0)}" y2="${Y(0)}" stroke="#4a5d74" stroke-opacity=".5"/>
+    <polyline fill="none" stroke="#2f5f8f" stroke-width="3" points="${pts.map(q=>X(q[0])+","+Y(q[1])).join(" ")}"/>
+    <circle cx="${X(g("jobs"))}" cy="${Y(cur)}" r="6.5" fill="#e8a317" stroke="#0f2238" stroke-width="1.5"/>
+    <text x="50" y="222">0</text><text x="520" y="222">${f(top)} trabajos</text><text x="4" y="${Y(0)+4}">$0</text>`;
+  document.getElementById("chn").textContent="Línea azul: utilidad según el número de trabajos. Punto amarillo: tu escenario actual. Donde la línea cruza el cero está el punto de equilibrio.";
+}
+ctl.addEventListener("input",run);run();
+
+/* Zonas */
+const Z={"Zona norte":[4,3,2,1,3,0],"Zona centro":[2,2,1,0,2,1],"Zona sur":[1,0,0,0,1,0],"Zona oriente":[0,0,0,0,0,0],"Zona occidente":[3,2,2,1,1,0]};
+const O=["Plomería","Electricidad","Pintura","Mantenimiento general","Carpintería","Maestro de obra"];
+const zs=document.getElementById("zs"),os=document.getElementById("os");
+Object.keys(Z).forEach(k=>zs.add(new Option(k,k)));
+O.forEach((o,i)=>os.add(new Option(o,i)));
+function zr(){
+  const n=Z[zs.value][+os.value],r=document.getElementById("zr"),of=O[+os.value].toLowerCase();
+  if(n>0){
+    const nv=Math.max(1,Math.round(n*.5));
+    r.innerHTML=`<h3>${n} ${n===1?"profesional verificado disponible":"profesionales verificados disponibles"}</h3>
+      <p>En ${zs.value} para ${of}.</p>
+      <p><span class="badge">Identidad verificada: ${n}</span><span class="badge">Antecedentes y referencias: ${n}</span><span class="badge">Certificado: ${nv}</span></p>
+      <button class="btn" id="ac">Pedir cotizaciones</button><p class="msg" id="ms"></p>`;
+    document.getElementById("ac").onclick=()=>document.getElementById("ms").textContent="En la plataforma real aquí se abre el formulario guiado con medidas, fotos y urgencia.";
+  }else{
+    r.innerHTML=`<h3>Aún no hay cobertura</h3>
+      <p>No hay ${of} verificado en ${zs.value}.</p>
+      <p>El cliente puede unirse a la lista de espera. Cada búsqueda sin resultado le indica a ObraSegura dónde reclutar.</p>
+      <button class="btn" id="ac">Avisarme cuando haya cobertura</button><p class="msg" id="ms"></p>`;
+    document.getElementById("ac").onclick=()=>document.getElementById("ms").textContent="Listo: quedarías en la lista de espera de esta zona (simulación).";
+  }
+}
+zs.onchange=os.onchange=zr;zr();
+</script>
+
+<!--claude-mermaid-runtime-begin:4550-->
+<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
+<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script>(function(){
+if(typeof mermaid==='undefined')return;
+var atLoad=mermaid.startOnLoad;
+mermaid.startOnLoad=false;
+mermaid.registerExternalDiagrams([{id:'eventmodeling',detector:function(){return false;},loader:function(){return Promise.reject(new Error('not drawn'));}}]);
+try{mermaid.detectType('eventmodeling\ntf 01 evt A');}catch(e){if(e.name==='UnknownDiagramError'){mermaid.startOnLoad=atLoad;return;}}
+throw new Error('Mermaid guard is not in effect');
+})();
+(function(){
+var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
+if(typeof mermaid==='undefined')return;
+var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
+if(!pres.length)return;
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+var root=document.documentElement;
+function source(el){
+var out='';
+for(var n=el.firstChild;n;n=n.nextSibling){
+if(n.nodeType===3)out+=n.data;
+else if(n.nodeName==='BR')out+='<br>';
+else if(n.nodeType===1)out+=(out.slice(-1)==='<'&&n.textContent[0]==='>'?'<'+n.localName+'>':'')+source(n);
+}
+return out;
+}
+var items=pres.map(function(pre){
+var mount=document.createElement('div');mount.className='mermaid-diagram';
+return {pre:pre,mount:mount,src:source(pre),text:pre.textContent};
+});
+var seq=0;
+var renderGen=0;
+var lastKey='';
+function token(){
+try{return window.crypto.getRandomValues(new Uint32Array(4)).join('-');}
+catch(e){return Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);}
+}
+function pageBg(fallback){
+var els=[document.body,document.documentElement];
+for(var i=0;i<els.length;i++){
+var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
+if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
+}
+return fallback;
+}
+function render(){
+var theme=root.getAttribute('data-theme');
+var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
+var pal=dark?CFG.palettes.dark:CFG.palettes.light;
+var bg=pageBg(pal.bg);
+var key=(dark?'d':'l')+'|'+bg;
+if(key===lastKey)return;
+lastKey=key;
+var gen=++renderGen;
+var font=getComputedStyle(document.body).fontFamily||'sans-serif';
+var nat={useMaxWidth:false};
+mermaid.initialize({
+startOnLoad:false,securityLevel:'strict',theme:'base',
+flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
+gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
+quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
+packet:nat,kanban:nat,architecture:nat,radar:nat,
+themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
+primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
+nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
+clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
+darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
+fontSize:'16px',fontFamily:font},
+themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
+});
+items.forEach(function(it){
+var name='claude-mermaid-'+seq++;
+var id='claude-mermaid-'+token();
+mermaid.render(id,it.src).catch(function(e){
+if(it.src===it.text)throw e;
+return mermaid.render(id,it.text);
+}).then(function(r){
+if(gen!==renderGen)return;
+var prev=it.pre.previousElementSibling;
+if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
+it.mount.innerHTML=r.svg.split(id).join(name);
+if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
+it.pre.style.display='none';
+},function(){
+var scratch=document.getElementById(id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+scratch=document.getElementById('d'+id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+if(gen!==renderGen)return;
+if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
+it.pre.style.display='';
+});
+});
+}
+render();
+if(mq&&mq.addEventListener)mq.addEventListener('change',render);
+if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<!--claude-mermaid-runtime-end-->
+</body>
+</html>
